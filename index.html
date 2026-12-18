@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rot feed</title>
-<meta name="claude:search" content="An endless vertical swipe feed of short looping visuals, each one a live GPU shader: liquid chrome blobs, oil marble, a kaleidoscope tunnel, a neon gyroid, staggered rotating rings and an aurora over a lake. Captions, likes and comments parody brainrot short-video apps, and a counter of brain cells ticks down as you scroll. Like a doomscroll reels app made of screensavers. Likes, rare drops and streaks earn aura points, praise and confetti. A music button listens to music around you through the mic, or plays your own song file through psychedelic phaser, echo and reverb effects, while the visuals pulse and shift colour with the beat. Ten visuals including a hypnosis spiral, lava lamp, synthwave sunset and endless fractal zoom. The feed learns which visuals you linger on, and rare golden reels drop now and then.">
+<meta name="claude:search" content="An endless vertical swipe feed of short looping visuals, each one a live GPU shader: liquid chrome blobs, oil marble, a kaleidoscope tunnel, a neon gyroid, staggered rotating rings and an aurora over a lake. Captions, likes and comments parody brainrot short-video apps, and a counter of brain cells ticks down as you scroll. Like a doomscroll reels app made of screensavers. Most reels star a spinning, bouncing or raining animal, or a made-up animal hybrid with its own lore. Likes, rare drops and streaks earn aura points, praise and confetti. A music button listens to music around you through the mic, or plays your own song file through psychedelic phaser, echo and reverb effects, while the visuals pulse and shift colour with the beat. Ten visuals including a hypnosis spiral, lava lamp, synthwave sunset and endless fractal zoom. The feed learns which visuals you linger on, and rare golden reels drop now and then.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -15,6 +15,32 @@ html,body{height:100%;margin:0;background:#05030a;color:#fff;font:16px/1.45 Figt
 #feed{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}
 #feed::-webkit-scrollbar{display:none}
 .reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-end;gap:16px;padding:0 max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent 58%,rgba(0,0,0,.62))}
+.reel>.meta,.reel>.rail{position:relative}
+.zoo{position:absolute;inset:0;overflow:hidden;pointer-events:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1}
+.zoo>*{position:absolute;font-style:normal;animation-play-state:paused!important}
+.reel.on .zoo>*{animation-play-state:running!important}
+.zoo .big{left:50%;top:40%;font-size:min(42vmin,300px);translate:-50% -50%;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.spin .big{animation:spin .45s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.bounce .big{animation:bnc .38s cubic-bezier(.2,.6,.4,1) infinite alternate;transform-origin:50% 100%}
+@keyframes bnc{0%{transform:scale(1.25,.75)}30%{transform:scale(.92,1.1)}100%{transform:translateY(-24vmin)}}
+.wobble .big,.orbit .big{animation:wob .5s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-18deg)}to{transform:rotate(18deg) scale(1.12)}}
+.stare .big{animation:stare 6s ease-in infinite}
+@keyframes stare{0%{transform:scale(.6)}84%{transform:scale(2.2)}87%{transform:scale(2.2) translate(3%,-2%)}90%{transform:scale(2.2) translate(-3%,2%)}93%,100%{transform:scale(2.2)}}
+.rain i{top:-15%;animation:rain 2.4s linear infinite}
+@keyframes rain{to{transform:translateY(130vh) rotate(540deg)}}
+.parade i{top:44%;left:0;font-size:15vmin;animation:par 5s linear infinite,bob .25s ease-in-out infinite alternate}
+@keyframes par{from{transform:translateX(-25vw)}to{transform:translateX(115vw)}}
+@keyframes bob{from{rotate:-14deg}to{rotate:14deg;translate:0 -3vmin}}
+.orbit i{left:50%;top:40%;font-size:13vmin;translate:-50% -50%;animation:orb 3s linear infinite}
+@keyframes orb{from{transform:rotate(0) translateX(33vmin) rotate(0)}to{transform:rotate(360deg) translateX(33vmin) rotate(-360deg)}}
+.zoomies i{top:42%;left:0;font-size:24vmin;animation:zoomies 1.8s ease-in-out infinite}
+@keyframes zoomies{0%{transform:translateX(-5vw)}48%{transform:translateX(80vw)}52%{transform:translateX(80vw) scaleX(-1)}98%{transform:translateX(-5vw) scaleX(-1)}100%{transform:translateX(-5vw)}}
+.hybrid .big{animation:wob .6s ease-in-out infinite alternate}
+.zoo .acc{left:58%;top:24%;font-size:min(20vmin,150px);animation:wob .4s ease-in-out infinite alternate-reverse}
+.zoo .hn{left:0;right:0;top:19%;text-align:center;font:min(9vmin,64px)/1 'Archivo Black',Impact,sans-serif;color:var(--sun);-webkit-text-stroke:2px #000;text-transform:uppercase;animation:hn .5s ease-in-out infinite alternate}
+@keyframes hn{to{transform:scale(1.08) rotate(-2deg)}}
 .meta{flex:1;max-width:520px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .meta b{font-size:16px}
 .meta p{margin:6px 0 4px;font-size:17px;line-height:1.35}
@@ -82,7 +108,7 @@ dialog footer{padding:4px 16px 20px;font-size:13px;opacity:.6}
 .pill[aria-pressed=true]{background:var(--acc);color:#fff}
 .fine{font-size:13px;opacity:.6;margin:0}
 #nogl{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:24px;font-size:17px}
-@media (prefers-reduced-motion:reduce){.chev,.pop,.bump{animation:none}.pop,.plus,.cf{display:none}#toast,.ic svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.zoo>*{animation:none!important}.rain i,.parade i,.zoomies i{display:none}.chev,.pop,.bump{animation:none}.pop,.plus,.cf{display:none}#toast,.ic svg{transition:none}}
 </style>
 </head>
 <body>
@@ -350,9 +376,34 @@ const N=NAMES.length;
 const ROOTS=[110,82.41,98,73.42,130.81,65.41,87.31,103.83,116.54,61.74];
 const MILES=[[64.5e9,"you lost the ability to read past eight words"],[43e9,"attention span now shorter than this message"],[21.5e9,"you now speak only in sound effects"],[8.6e9,"your last brain cell is on its lunch break"],[0,"fully rotted. welcome home."]];
 const START=86e9;
+// animal brainrot: on about 6 in 10 reels an animal performs on top of the shader
+const ANIMALS=[['🐈','cat'],['🐸','frog'],['🐹','hamster'],['🦆','duck'],['🐧','penguin'],['🦝','raccoon'],['🐕','dog'],['🐒','monkey'],['🦭','seal'],['🐢','turtle'],['🦀','crab'],['🐙','octopus'],['🦦','otter'],['🦥','sloth'],['🐓','rooster'],['🐐','goat'],['🦩','flamingo'],['🐬','dolphin'],['🦔','hedgehog'],['🐌','snail'],['🐿️','squirrel'],['🦒','giraffe'],['🐄','cow'],['🐖','pig'],['🦫','beaver'],['🐇','bunny'],['🦜','parrot'],['🦈','shark'],['🐊','croc'],['🦕','dino'],['🐝','bee'],['🦉','owl'],['🐼','panda'],['🦙','llama'],['🐑','sheep'],['🦐','shrimp']];
+const HYBRIDS=[['🐈','🚁','Gattolino Elicottero'],['🐸','🚀','Rospo Razzo'],['🐙','🍕','Polpo Pizzaiolo'],['🐐','☄️','Capra Cometa'],['🦆','🪐','Anatra Astronauta'],['🐹','🏎️','Criceto Turbo'],['🐌','⚡','Lumaca Laser'],['🐧','🥪','Pinguino Panino'],['🦩','🌀','Fenicottero Frullatore'],['🐄','🎺','Mucca Musicale'],['🦀','🍦','Granchio Gelato'],['🦥','🛹','Bradipo Bolide'],['🦝','🗑️','Procione Pasticcione'],['🐻','☕','Orso Espresso'],['🐬','🪩','Delfino Disco'],['🐓','🪂','Pollo Paracadute']];
+const ACTS=['spin','bounce','wobble','stare','rain','parade','orbit','zoomies','hybrid','hybrid'];
+const ACAPS=["{a} when the beat drops","POV: you are a {a} and it's 3am","this {a} has more aura than my entire family","nobody:\n{a}:","{a} speedrunning my last brain cell","{a} doing absolutely nothing for 9 hours straight","me explaining my sleep schedule, as a {a}","{a} just found out about taxes","{a} got the aux cord","the {a} council has reached a decision","this {a} is my therapist now","{a} on its third espresso","{a} has been doing this since 2019","{a} chose chaos today","this {a} pays more rent than me","{a} hearing its name from three rooms away","{a} after one (1) compliment","{a} entering its villain arc","{a} did NOT consent to being this cute","{a} vibing harder than my whole personality","the {a} knows something we don't","{a} when the group chat goes quiet","day 47 of posting this {a} until it gets a record deal","{a} is the main character and you are an extra"];
+const HLORE=["{a} was born in a thunderstorm and only eats vibes","nobody has ever seen {a} blink","{a} is the reason your wifi is slow","if {a} shows up on your feed you have 3 seconds to like","the lore of {a} goes deeper than the ocean","{a} has entered the chat. the chat will never recover","{a} vs your last brain cell. who wins","{a} only appears to people with elite taste","scientists still can't explain {a}","{a} has 4 million followers and zero thoughts"];
+const AHANDLES=["cat.cinematic","frogposting","hamster.hq","duck.daily","raccoon.rizz","penguin.lore","capy.chill","zoo.brainrot","animal.aura","monkey.mindset","seal.of.approval","otterly.unhinged","sloth.speedrun","crab.core","bunny.bounce","owl.at.3am","llama.drama","shrimp.fried.brain","goose.energy","critter.cinema"];
+const ATAGS=["#animalbrainrot #zoomies #fyp","#cute #chaos #fyp","#lore #animalbrainrot","#petsofrot #unhinged","#absoluteunit #fyp","#animals #brainrot #core"];
+const ACMTS=["the way he looks at the camera 😭","this is literally me","i would die for this animal","not him doing it AGAIN","the lore is getting deeper","who let him cook","he's so real for this","watched this 200 times and i'm not stopping","my landlord after one email","the side eye 💀","petition to make him president","my cat watched this with me and now she's doing it too","bro is NOT okay","this is the content i pay my wifi for","his little face","absolute unit","he understood the assignment","brainrot that heals","i've never related to anything more","play this at my funeral"];
 const PRAISE=["W taste, honestly","your taste is immaculate","main character behaviour","certified aura farmer","the algorithm is proud of you","you have a great eye for this","elite scrolling technique","you ate that","taste so good it should be illegal","10/10 like, no notes"];
 const KIND=["you're doing amazing. maybe sip some water?","proud of you for being here. stretch your neck?","reminder: you're more interesting than this feed","you deserve a snack and a nap. just saying","breathe in... and out. nice. carry on"];
 const ic={heart:'<path d="M12 21.3 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/>',cmt:'<path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.6 1.4 5 3.6 6.5L5 22l4.3-2.4c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/>',note:'<path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/>'};
+const Z=(e,c='',st='')=>`<i class="${c}" style="${st}">${e}</i>`,MR=Math.random;
+function mkAnimal(){
+  const act=pick(ACTS),h=pick(AHANDLES);
+  if(act==='hybrid'){const[e,x,n]=pick(HYBRIDS);return{act,e,x,n,h,cap:pick(HLORE).replace('{a}',n),tags:'#animalbrainrot #lore #fyp'}}
+  const[e,n]=pick(ANIMALS),[x]=pick(ANIMALS);
+  return{act,e,x,n,h,cap:pick(ACAPS).replaceAll('{a}',n).replace('\n','<br>'),tags:pick(ATAGS)};
+}
+function zoo({act,e,x,n}){
+  const many=(k,f)=>Array.from({length:k},(_,j)=>f(j)).join('');
+  if(act==='rain')return many(16,j=>Z(j%5?e:x,'',`left:${MR()*92}%;font-size:${7+MR()*9}vmin;animation-duration:${1.8+MR()*1.6}s;animation-delay:-${MR()*3}s`));
+  if(act==='parade')return many(6,j=>Z(j%3?e:x,'',`animation-delay:-${j*.83}s,-${j*.12}s`));
+  if(act==='orbit')return Z(e,'big')+many(6,j=>Z(x,'',`animation-delay:-${j*.5}s`));
+  if(act==='hybrid')return Z(e,'big')+Z(x,'acc')+`<b class="hn">${n}</b>`;
+  if(act==='zoomies')return Z(e);
+  return Z(e,'big');
+}
 const svg=(p,c='')=>`<svg viewBox="0 0 24 24" class="${c}">${p}</svg>`;
 
 const $=i=>document.getElementById(i);
@@ -372,13 +423,13 @@ function add(n){
     let s=0;
     if(i){const w=taste.map((t,j)=>j===reels[i-1].s?0:1+t/15);let x=rnd()*w.reduce((a,b)=>a+b);while((x-=w[s])>0)s++}
     // serendipity: about 1 in 8 reels is a rare drop
-    const rare=i>2&&rnd()<.12;
-    const r=i?{s,k:rnd(),rare,cap:pick(CAPS),h:pick(HANDLES),likes:Math.floor(rnd()**3*4e6*(rare?6:1))+900,cm:Math.floor(rnd()**2*40000)+14}:{s:0,k:.08};
+    const rare=i>2&&rnd()<.12,a=i&&rnd()<.6?mkAnimal():null;
+    const r=i?{s,k:rnd(),rare,a,cap:a?a.cap:pick(CAPS),h:a?a.h:pick(HANDLES),likes:Math.floor(rnd()**3*4e6*(rare?6:1))+900,cm:Math.floor(rnd()**2*40000)+14}:{s:0,k:.08};
     reels.push(r);
-    html+=i?`<section class="reel" data-i="${i}"><div class="meta">${r.rare?'<span class="rare">rare drop · 1 in 8</span><br>':''}<b>@${r.h}</b><p>${r.cap}</p><p class="tags">${TAGS[r.s]}</p><span class="snd">${svg(ic.note)}original sound · ${r.h}</span></div>
+    html+=i?`<section class="reel" data-i="${i}">${a?`<div class="zoo ${a.act}" aria-hidden="true">${zoo(a)}</div>`:''}<div class="meta">${r.rare?'<span class="rare">rare drop · 1 in 8</span><br>':''}<b>@${r.h}</b><p>${r.cap}</p><p class="tags">${a?a.tags:TAGS[r.s]}</p><span class="snd">${svg(ic.note)}original sound · ${r.h}</span></div>
 <div class="rail"><button class="like" aria-pressed="false" aria-label="Like"><span class="ic">${svg(ic.heart)}</span><span class="n">${fmt(r.likes)}</span></button>
 <button class="cmt" aria-label="Comments"><span class="ic">${svg(ic.cmt)}</span><span>${fmt(r.cm)}</span></button></div></section>`
-    :`<section class="reel" data-i="0"><div class="intro"><h1>Swipe up to rot</h1><p>Ten live shaders, an endless feed of captions and one brain, slowly leaving.</p><p>Tap the note for music: let the mic hear whatever is playing around you (Spotify included), or drop in a song file. The visuals go full trip with both.</p><small>Every account, caption and number in this feed is made up.</small>${svg('<path d="M12 4 4 12l1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12z"/>','chev')}</div></section>`;
+    :`<section class="reel" data-i="0"><div class="intro"><h1>Swipe up to rot</h1><p>Ten live shaders, a zoo of unhinged animals, an endless feed of captions and one brain, slowly leaving.</p><p>Tap the note for music: let the mic hear whatever is playing around you (Spotify included), or drop in a song file. The visuals go full trip with both.</p><small>Every account, caption and number in this feed is made up.</small>${svg('<path d="M12 4 4 12l1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12z"/>','chev')}</div></section>`;
   }
   feed.insertAdjacentHTML('beforeend',html);
 }
@@ -425,7 +476,7 @@ feed.addEventListener('click',e=>{
 
 const sheet=$('sheet');
 function openSheet(i){
-  const n=reels[i].cm,cs=[...CMTS].sort(()=>Math.random()-.5).slice(0,12);
+  const n=reels[i].cm,cs=[...(reels[i].a?ACMTS:CMTS)].sort(()=>Math.random()-.5).slice(0,12);
   $('sht').textContent=fmt(n)+' comments';
   $('cl').innerHTML=cs.map(c=>{const h=HANDLES[Math.floor(Math.random()*HANDLES.length)],hue=Math.floor(Math.random()*360);
     return `<li><div class="av" style="background:linear-gradient(135deg,hsl(${hue} 90% 60%),hsl(${(hue+60)%360} 90% 45%))"></div><div><b>@${h}</b><p>${c}</p></div><span>${svg(ic.heart).replace('<svg','<svg width="16" height="16" fill="#fff" style="display:block;margin:auto"')}${fmt(Math.floor(Math.random()**3*90000))}</span></li>`}).join('');
@@ -546,8 +597,9 @@ if(gl){
 const maxS=Math.min(devicePixelRatio||1,2)*.85;
 let scale=Math.min(devicePixelRatio||1,2)*(innerWidth<700?.5:.6),ema=16,frames=0,T=7,last=performance.now(),shown=-1;
 
+function mark(i){feed.querySelectorAll('.reel.on').forEach(e=>e.classList.remove('on'));for(const j of[i-1,i,i+1])feed.querySelector(`[data-i="${j}"]`)?.classList.add('on')}
 function enter(i){
-  cur=i;retune();whoosh();
+  cur=i;mark(i);retune();whoosh();
   const R=reels[i];
   if(i>maxSeen){maxSeen=i;const before=cells;cells=Math.max(0,cells-(.5+rnd2()*1.3)*(R.rare?3:1)*1e9);gain(R.rare?1000:50,R.rare?innerWidth/2:null,innerHeight*.35);
     if(R.rare){toast('rare drop! +1,000 aura (and a few brain cells)');confetti()}
@@ -597,7 +649,7 @@ function start(d){
   cells=d.cells??START;if(d.aura)gain(d.aura-aura);if(d.taste)d.taste.forEach((v,j)=>taste[j]=v);maxSeen=cur=d.cur|0;
   add(Math.max(12,cur+8));
   (d.liked||[]).forEach(i=>setLike(i,true));
-  feed.scrollTop=cur*feed.clientHeight;
+  feed.scrollTop=cur*feed.clientHeight;mark(cur);
   feed.focus({preventScroll:true});
   requestAnimationFrame(frame);
 }

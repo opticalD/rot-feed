@@ -9,6 +9,7 @@ An endless swipe feed where every reel is a live GPU shader: liquid chrome, oil 
   - **Song file:** plays a file you own through tape wobble, a phaser, ping-pong echo and a big reverb.
   - The mic doesn't work inside the claude.ai artifact preview.
 - **It learns you:** visuals you linger on or like come up more often.
+- **Animal brainrot:** about 6 in 10 reels star an animal (36 of them) that spins, bounces, stares, rains, parades, orbits or does zoomies, or a made-up hybrid like Rospo Razzo the rocket frog, with its own lore.
 - **Rare drops:** about 1 in 8 reels is a golden rare drop.
 - **Aura:** likes, rare drops and scroll streaks earn aura points, praise and confetti, plus the odd kind reminder to drink water.
 
