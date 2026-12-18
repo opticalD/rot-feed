@@ -1,0 +1,7 @@
+{
+  "appId": "com.opticald.rotfeed",
+  "appName": "Rot",
+  "webDir": "www",
+  "backgroundColor": "#05030a",
+  "ios": { "backgroundColor": "#05030a", "scrollEnabled": false }
+}
