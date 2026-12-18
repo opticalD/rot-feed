@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rot feed</title>
-<meta name="claude:search" content="An endless vertical swipe feed of short looping visuals, each one a live GPU shader: liquid chrome blobs, oil marble, a kaleidoscope tunnel, a neon gyroid, staggered rotating rings and an aurora over a lake. Captions, likes and comments parody brainrot short-video apps, and a counter of brain cells ticks down as you scroll. Like a doomscroll reels app made of screensavers. A music button plays Spotify inside the feed, listens to music around you through the mic, or plays your own song file through psychedelic phaser, echo and reverb effects, while the visuals pulse and shift colour with the beat. Ten visuals including a hypnosis spiral, lava lamp, synthwave sunset and endless fractal zoom. The feed learns which visuals you linger on, and rare golden reels drop now and then.">
+<meta name="claude:search" content="An endless vertical swipe feed of short looping visuals, each one a live GPU shader: liquid chrome blobs, oil marble, a kaleidoscope tunnel, a neon gyroid, staggered rotating rings and an aurora over a lake. Captions, likes and comments parody brainrot short-video apps, and a counter of brain cells ticks down as you scroll. Like a doomscroll reels app made of screensavers. Likes, rare drops and streaks earn aura points, praise and confetti. A music button listens to music around you through the mic, or plays your own song file through psychedelic phaser, echo and reverb effects, while the visuals pulse and shift colour with the beat. Ten visuals including a hypnosis spiral, lava lamp, synthwave sunset and endless fractal zoom. The feed learns which visuals you linger on, and rare golden reels drop now and then.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -35,6 +35,13 @@ header>*{pointer-events:auto}
 #brain{display:grid;justify-items:center;line-height:1.15;text-align:center}
 #cells{font:19px/1 'Archivo Black',Impact,sans-serif;font-variant-numeric:tabular-nums}
 #brain small{font-size:13px;opacity:.85}
+#aurl{margin-top:5px;opacity:1}#aura{color:var(--sun);margin-right:.3em}
+.bump{display:inline-block;animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.plus{position:absolute;font:22px/1 'Archivo Black',Impact,sans-serif;color:var(--sun);text-shadow:0 2px 14px rgba(0,0,0,.7);white-space:nowrap;animation:plus 1.2s ease-out forwards}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-170%)}}
+.cf{position:absolute;left:50%;top:40%;width:9px;height:14px;border-radius:2px;animation:cf 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 #bar{width:150px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:6px}
 #bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--sun));transform-origin:left}
 .btns{justify-self:end;display:flex;gap:10px}
@@ -52,7 +59,7 @@ header>*{pointer-events:auto}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:3}
 .pop{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;fill:var(--acc);filter:drop-shadow(0 4px 18px rgba(255,45,111,.6));animation:pop .8s ease-out forwards}
 @keyframes pop{0%{transform:scale(.2) rotate(var(--r));opacity:0}15%{transform:scale(1.2) rotate(var(--r));opacity:1}30%{transform:scale(1) rotate(var(--r))}100%{transform:translateY(-140px) scale(1.4) rotate(var(--r));opacity:0}}
-#toast{position:fixed;inset:auto;margin:0;border:0;overflow:visible;left:50%;top:calc(96px + env(safe-area-inset-top));z-index:4;transform:translate(-50%,-20px);opacity:0;transition:.35s;background:#fff;color:#14101c;font-weight:700;padding:10px 16px;border-radius:14px;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+#toast{position:fixed;inset:auto;margin:0;border:0;overflow:visible;left:50%;top:calc(118px + env(safe-area-inset-top));z-index:4;transform:translate(-50%,-20px);opacity:0;transition:.35s;background:#fff;color:#14101c;font-weight:700;padding:10px 16px;border-radius:14px;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:72%;border-radius:22px 22px 0 0;background:#15101d;color:#fff}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -71,16 +78,11 @@ dialog footer{padding:4px 16px 20px;font-size:13px;opacity:.6}
 .opt{background:rgba(255,255,255,.06);border-radius:16px;padding:14px}
 .opt h3{margin:0 0 4px;font-size:17px}
 .opt p{margin:0 0 10px;font-size:15px;opacity:.85}
-#spf{display:flex;gap:8px}
-#spl{flex:1;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0c0812;color:#fff;min-height:44px}
 .pill{border:0;cursor:pointer;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#14101c;font-weight:700}
 .pill[aria-pressed=true]{background:var(--acc);color:#fff}
-#spot{margin-top:10px;border-radius:12px;overflow:hidden}
-#spot:empty{display:none}
-.opt iframe{display:block;margin-top:10px;border:0;border-radius:12px;color-scheme:light}
 .fine{font-size:13px;opacity:.6;margin:0}
 #nogl{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:24px;font-size:17px}
-@media (prefers-reduced-motion:reduce){.chev,.pop{animation:none}.pop{opacity:0}#toast,.ic svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.chev,.pop,.bump{animation:none}.pop,.plus,.cf{display:none}#toast,.ic svg{transition:none}}
 </style>
 </head>
 <body>
@@ -88,9 +90,9 @@ dialog footer{padding:4px 16px 20px;font-size:13px;opacity:.6}
 <div id="nogl">This feed needs WebGL 2, which this browser has turned off.</div>
 <header>
   <div class="logo">rot</div>
-  <div id="brain" role="status"><span id="cells">86,000,000,000</span><small>brain cells left</small><div id="bar"><i></i></div></div>
+  <div id="brain" role="status"><span id="cells">86,000,000,000</span><small>brain cells left</small><div id="bar"><i></i></div><small id="aurl"><b id="aura">0</b> aura</small></div>
   <div class="btns">
-  <button id="song" class="hb" aria-pressed="false" aria-label="Music: Spotify, mic or a song file"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg></button>
+  <button id="song" class="hb" aria-pressed="false" aria-label="Music: listen with the mic or play a song file"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg></button>
   <button id="snd" class="hb" aria-pressed="false" aria-label="Sound">
     <svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
     <svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
@@ -109,13 +111,7 @@ dialog footer{padding:4px 16px 20px;font-size:13px;opacity:.6}
 <dialog id="music" aria-label="Music">
   <div class="sh"><b>Music for the trip</b><button id="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></div>
   <div class="mb">
-    <p>Three ways to play music here. With any of them the visuals zoom, warp and shift colour.</p>
-    <section class="opt">
-      <h3>Spotify</h3>
-      <p>Paste a Spotify song, album, playlist or artist link (Tame Impala is ready to go). You get full songs if you're signed in to Spotify here, otherwise 30-second previews. Spotify locks its audio, so the visuals pulse to a steady beat rather than the song itself.</p>
-      <form id="spf"><input id="spl" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" aria-label="Spotify link" value="https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb"><button class="pill">Load</button></form>
-      <div id="spot"></div>
-    </section>
+    <p>Two ways to bring music in. With either one the visuals zoom, warp and shift colour.</p>
     <section class="opt">
       <h3>Listen with the mic</h3>
       <p>Play music from anywhere (the Spotify app, a speaker, a party) and Rot hears it, so the visuals react to the real beat. Nothing is recorded or sent anywhere. On iPhone, turning the mic on can make playback quieter.</p>
@@ -126,7 +122,7 @@ dialog footer{padding:4px 16px 20px;font-size:13px;opacity:.6}
       <p>Pick a song you own (MP3, M4A or WAV). It plays through tape wobble, a phaser, echo and a huge reverb, and the visuals breathe with the bass.</p>
       <button id="pickf" class="pill">Choose a file</button>
     </section>
-    <p class="fine">Spotify and the mic don't work inside the claude.ai preview. Use opticald.github.io/rot-feed or the iOS app.</p>
+    <p class="fine">The mic doesn't work inside the claude.ai preview. Use opticald.github.io/rot-feed or the iOS app.</p>
   </div>
 </dialog>
 
@@ -354,6 +350,8 @@ const N=NAMES.length;
 const ROOTS=[110,82.41,98,73.42,130.81,65.41,87.31,103.83,116.54,61.74];
 const MILES=[[64.5e9,"you lost the ability to read past eight words"],[43e9,"attention span now shorter than this message"],[21.5e9,"you now speak only in sound effects"],[8.6e9,"your last brain cell is on its lunch break"],[0,"fully rotted. welcome home."]];
 const START=86e9;
+const PRAISE=["W taste, honestly","your taste is immaculate","main character behaviour","certified aura farmer","the algorithm is proud of you","you have a great eye for this","elite scrolling technique","you ate that","taste so good it should be illegal","10/10 like, no notes"];
+const KIND=["you're doing amazing. maybe sip some water?","proud of you for being here. stretch your neck?","reminder: you're more interesting than this feed","you deserve a snack and a nap. just saying","breathe in... and out. nice. carry on"];
 const ic={heart:'<path d="M12 21.3 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/>',cmt:'<path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.6 1.4 5 3.6 6.5L5 22l4.3-2.4c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/>',note:'<path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/>'};
 const svg=(p,c='')=>`<svg viewBox="0 0 24 24" class="${c}">${p}</svg>`;
 
@@ -361,7 +359,7 @@ const $=i=>document.getElementById(i);
 const feed=$('feed'),cv=$('gl'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 
-let taste=Array(N).fill(0),learned=false,seed,rnd,cells,cur=0,maxSeen=0,liked=new Set(),reels=[];
+let aura=0,taste=Array(N).fill(0),learned=false,seed,rnd,cells,cur=0,maxSeen=0,liked=new Set(),reels=[];
 const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pick=a=>a[Math.floor(rnd()*a.length)];
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':n.toLocaleString('en-US');
@@ -380,16 +378,30 @@ function add(n){
     html+=i?`<section class="reel" data-i="${i}"><div class="meta">${r.rare?'<span class="rare">rare drop · 1 in 8</span><br>':''}<b>@${r.h}</b><p>${r.cap}</p><p class="tags">${TAGS[r.s]}</p><span class="snd">${svg(ic.note)}original sound · ${r.h}</span></div>
 <div class="rail"><button class="like" aria-pressed="false" aria-label="Like"><span class="ic">${svg(ic.heart)}</span><span class="n">${fmt(r.likes)}</span></button>
 <button class="cmt" aria-label="Comments"><span class="ic">${svg(ic.cmt)}</span><span>${fmt(r.cm)}</span></button></div></section>`
-    :`<section class="reel" data-i="0"><div class="intro"><h1>Swipe up to rot</h1><p>Ten live shaders, an endless feed of captions and one brain, slowly leaving.</p><p>Tap the note for music: play Spotify right in the feed, let the mic hear music around you, or drop in a song file. The visuals go full trip with all three.</p><small>Every account, caption and number in this feed is made up.</small>${svg('<path d="M12 4 4 12l1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12z"/>','chev')}</div></section>`;
+    :`<section class="reel" data-i="0"><div class="intro"><h1>Swipe up to rot</h1><p>Ten live shaders, an endless feed of captions and one brain, slowly leaving.</p><p>Tap the note for music: let the mic hear whatever is playing around you (Spotify included), or drop in a song file. The visuals go full trip with both.</p><small>Every account, caption and number in this feed is made up.</small>${svg('<path d="M12 4 4 12l1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12z"/>','chev')}</div></section>`;
   }
   feed.insertAdjacentHTML('beforeend',html);
 }
 
 function setLike(i,on){
   const r=reels[i],b=feed.querySelector(`[data-i="${i}"] .like`);if(!b)return;
-  if(on&&!liked.has(i))taste[r.s]+=20;
+  if(on&&!liked.has(i)){taste[r.s]+=20;gain(250,innerWidth/2,innerHeight*.42);if(Math.random()<.4)toast(PRAISE[Math.floor(Math.random()*PRAISE.length)])}
   on?liked.add(i):liked.delete(i);
   b.setAttribute('aria-pressed',on);b.querySelector('.n').textContent=fmt(r.likes+(on?1:0));
+}
+function gain(n,x,y){
+  aura+=n;const a=$('aura');a.textContent=aura.toLocaleString('en-US');
+  a.classList.remove('bump');void a.offsetWidth;a.classList.add('bump');
+  if(still||x==null)return;
+  const e=document.createElement('div');e.className='plus';e.textContent='+'+n.toLocaleString('en-US')+' aura';
+  e.style.left=x+'px';e.style.top=y+'px';$('fx').append(e);e.addEventListener('animationend',()=>e.remove());
+}
+function confetti(){
+  if(still)return;
+  for(let j=0;j<36;j++){const e=document.createElement('i'),a=Math.random()*Math.PI*2,d=120+Math.random()*220;
+    e.className='cf';e.style.background=`hsl(${Math.random()*360} 95% 62%)`;
+    e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',Math.sin(a)*d+120+'px');e.style.setProperty('--r',Math.random()*720+'deg');
+    $('fx').append(e);e.addEventListener('animationend',()=>e.remove());}
 }
 function pop(x,y){
   if(still)return;
@@ -472,7 +484,7 @@ function retune(){
   oscs.forEach(([o,m])=>o.frequency.setTargetAtTime(r*m,ac.currentTime,.3));
 }
 const syncBtns=()=>{
-  const busy=!!(song||micStream||spPlaying);
+  const busy=!!(song||micStream);
   $('snd').setAttribute('aria-pressed',ac?.state==='running');$('song').setAttribute('aria-pressed',busy);
   $('mic').setAttribute('aria-pressed',!!micStream);$('mic').textContent=micStream?'Stop listening':'Start listening';
   if(drone)drone.gain.setTargetAtTime(busy?0:.45,ac.currentTime,.4);
@@ -489,21 +501,6 @@ music.addEventListener('click',e=>{if(e.target===music)music.close()});
 $('pickf').addEventListener('click',async()=>{
   try{await ensureAudio()}catch{toast('sound is blocked here');return}
   syncBtns();$('file').click();
-});
-// spotify: its audio is DRM-locked, so the visuals follow a steady beat while it plays
-let spCtl,spPlaying=false;
-const spUri=v=>{const m=v.trim().match(/^(?:https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist|episode|show)\/|spotify:(track|album|playlist|artist|episode|show):)([A-Za-z0-9]{22})/);return m&&`spotify:${m[1]||m[2]}:${m[3]}`};
-$('spf').addEventListener('submit',e=>{
-  e.preventDefault();
-  const uri=spUri($('spl').value);
-  if(!uri){toast('that is not a Spotify link');return}
-  if(spCtl){spCtl.loadUri(uri);spCtl.play();return}
-  window.onSpotifyIframeApiReady=api=>api.createController($('spot'),{uri,width:'100%',height:152},c=>{
-    spCtl=c;c.addListener('playback_update',ev=>{spPlaying=!ev.data.isPaused;syncBtns()});
-  });
-  const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';
-  sc.onerror=()=>toast("Spotify can't load here. Try opticald.github.io/rot-feed");
-  document.body.append(sc);
 });
 // mic: hears music from anywhere; goes only to the analyser, never to the speakers
 let micStream,micSrc;
@@ -552,7 +549,11 @@ let scale=Math.min(devicePixelRatio||1,2)*(innerWidth<700?.5:.6),ema=16,frames=0
 function enter(i){
   cur=i;retune();whoosh();
   const R=reels[i];
-  if(i>maxSeen){maxSeen=i;const before=cells;cells=Math.max(0,cells-(.5+rnd2()*1.3)*(R.rare?3:1)*1e9);if(R.rare)toast('rare drop! that one cost extra brain cells');milestone(before)}
+  if(i>maxSeen){maxSeen=i;const before=cells;cells=Math.max(0,cells-(.5+rnd2()*1.3)*(R.rare?3:1)*1e9);gain(R.rare?1000:50,R.rare?innerWidth/2:null,innerHeight*.35);
+    if(R.rare){toast('rare drop! +1,000 aura (and a few brain cells)');confetti()}
+    else if(i%25===0)toast(KIND[(i/25-1)%KIND.length]);
+    else if(i%10===0){toast(i+' reels deep. you\'re on a roll');confetti()}
+    milestone(before)}
   if(!learned&&i>=6){const top=taste.indexOf(Math.max(...taste)),avg=taste.reduce((a,b)=>a+b)/N;if(taste[top]>avg*2&&taste[top]>8){learned=true;setTimeout(()=>toast('the feed noticed you like '+NAMES[top]+'. more coming.'),1200)}}
   if(i>reels.length-6)add(10);
 }
@@ -574,9 +575,8 @@ function frame(now){
   showCells();
   if(prog){
     const on=ac?.state==='running';
-    if(spPlaying&&!micStream)L=(1-now/1000*112/60%1)**4;
-    else if(on){an.getByteFrequencyData(abuf);let v=0;for(let i=1;i<7;i++)v+=abuf[i];v/=6*255;pk=Math.max(pk*.997,v);L=(v/(pk+.001))**3}else L*=.9;
-    W+=((song||micStream||spPlaying?1:on?.45:0)-W)*Math.min(1,dt*1.5);
+    if(on){an.getByteFrequencyData(abuf);let v=0;for(let i=1;i<7;i++)v+=abuf[i];v/=6*255;pk=Math.max(pk*.997,v);L=(v/(pk+.001))**3}else L*=.9;
+    W+=((song||micStream?1:on?.45:0)-W)*Math.min(1,dt*1.5);
     if(!still)T+=dt*(1+W*L*1.5);
     ema=ema*.95+dt*1000*.05;
     if(++frames%45===0){if(ema>24&&scale>.3)scale*=.85;else if(ema<14&&scale<maxS)scale=Math.min(maxS,scale*1.08)}
@@ -594,7 +594,7 @@ function frame(now){
 function start(d){
   d=d||{};
   seed=d.seed??(Math.random()*2**32>>>0);rnd=mulberry(seed);
-  cells=d.cells??START;if(d.taste)d.taste.forEach((v,j)=>taste[j]=v);maxSeen=cur=d.cur|0;
+  cells=d.cells??START;if(d.aura)gain(d.aura-aura);if(d.taste)d.taste.forEach((v,j)=>taste[j]=v);maxSeen=cur=d.cur|0;
   add(Math.max(12,cur+8));
   (d.liked||[]).forEach(i=>setLike(i,true));
   feed.scrollTop=cur*feed.clientHeight;
@@ -602,7 +602,7 @@ function start(d){
   requestAnimationFrame(frame);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({seed,cells,cur,liked:[...liked],taste}));
+hot?.snapshot?.(()=>({seed,cells,cur,liked:[...liked],taste,aura}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
