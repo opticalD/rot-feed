@@ -1,10 +1,14 @@
 # Rot
 
-An endless swipe feed where every reel is a live GPU shader: liquid chrome, oil marble, a kaleidoscope tunnel, a neon cave, a ring loop and an aurora lake. A brain-cell counter ticks down as you scroll.
+An endless swipe feed where every reel is a live GPU shader: liquid chrome, oil marble, a kaleidoscope tunnel, a neon cave, a ring loop, an aurora lake, a hypnosis spiral, a lava lamp, a synthwave sunset and an endless fractal zoom. A brain-cell counter ticks down as you scroll.
 
 **Play it:** https://opticald.github.io/rot-feed/
 
-- **Trip mode:** tap the note and pick a song file you own. It plays through tape wobble, a phaser, ping-pong echo and a big reverb, and the visuals zoom, warp and shift colour with the bass.
+- **Music (the note button):**
+  - **Spotify:** paste any Spotify link (Tame Impala is preloaded) and Spotify's player plays inside the feed. Full songs if you're signed in to Spotify, 30-second previews otherwise. Spotify's audio is DRM-locked, so the visuals pulse to a steady beat.
+  - **Mic:** Rot listens to music playing around you, so the visuals react to the real beat. Audio only goes to an analyser; nothing is recorded.
+  - **Song file:** plays a file you own through tape wobble, a phaser, ping-pong echo and a big reverb.
+  - Spotify and the mic don't work inside the claude.ai artifact preview.
 - **It learns you:** visuals you linger on or like come up more often.
 - **Rare drops:** about 1 in 8 reels is a golden rare drop.
 
